@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff88;
+  font-family: "Courier New", monospace;
+  overflow: hidden;
+}
+
+#terminal {
+  padding: 20px;
+  white-space: pre-wrap;
+  font-size: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+#gallery {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+#gallery img {
+  width: 200px;
+  border-radius: 10px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+#gallery img:nth-child(2) { animation-delay: 1s; }
+#gallery img:nth-child(3) { animation-delay: 2s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.center {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="terminal"></div>
+
+<div id="content" class="hidden">
+  <div id="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+
+  <div class="center">
+    💖 Happy Birthday, My Love 💖<br><br>
+    You are my favorite bug-free feature,<br>
+    my forever dependency,<br>
+    and the best thing my life ever compiled ❤️<br><br>
+    — Your Nerd 😘
+  </div>
+</div>
+
+<script>
+const terminal = document.getElementById("terminal");
+const content = document.getElementById("content");
+const music = document.getElementById("music");
+
+const unlockDate = new Date("2026-02-07");
+const today = new Date();
+
+const linesLocked = [
+  "> Checking system date...",
+  "> Access denied ❌",
+  "> This surprise unlocks on Feb 7 ❤️",
+  "> Patience is a virtue 😉"
+];
+
+const linesUnlocked = [
+  "> Booting LoveOS v∞...",
+  "> Loading memories...",
+  "> Compiling happiness...",
+  "> Running birthday.exe 🎂",
+  "",
+  "Happy Birthday ❤️"
+];
+
+let i = 0;
+
+function typeLines(lines, callback) {
+  if (i < lines.length) {
+    terminal.innerHTML += lines[i] + "\n";
+    i++;
+    setTimeout(() => typeLines(lines, callback), 700);
+  } else if (callback) {
+    callback();
+  }
+}
+
+if (today < unlockDate) {
+  typeLines(linesLocked);
+} else {
+  typeLines(linesUnlocked, () => {
+    music.play();
+    content.classList.remove("hidden");
+  });
+}
+</script>
+
+</body>
+</html>
